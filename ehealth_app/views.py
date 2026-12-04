@@ -1,10 +1,12 @@
 from django.shortcuts import render
 from rest_framework import viewsets, generics
+from rest_framework.permissions import AllowAny
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.http import HttpResponseRedirect, HttpResponseNotFound
 
 from .serializers import (
+    ScientificAdvisoryBoardMemberSerializer,
     TagSerializer,
     PeopleSerializer,
     PeopleInformationSerializer
@@ -13,7 +15,7 @@ from rest_framework.exceptions import NotFound
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 from .models import (
-    Tag, People, PeopleInformation, 
+    ScientificAdvisoryBoardMember, Tag, People, PeopleInformation,
     ResearchInterest, SocialPlatform, 
     PeopleSocialLink, AreaOfExpertise, 
     KeyInitiatives, KeyResearchArea, 
@@ -142,3 +144,12 @@ def file_view(request, slug):
     }
     
     return render(request, 'htmls/file_access.html', context)
+
+
+
+
+class ScientificAdvisoryBoardMemberListView(generics.ListAPIView):
+    queryset = ScientificAdvisoryBoardMember.objects.filter(is_active=True)
+    serializer_class = ScientificAdvisoryBoardMemberSerializer
+    permission_classes = [AllowAny]
+    pagination_class = None

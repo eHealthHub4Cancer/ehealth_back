@@ -1,12 +1,13 @@
 from django.urls import path, include
 from .views import (
-    TagListView, PeopleListView, 
+    ScientificAdvisoryBoardMemberListView, TagListView, PeopleListView,
     PeopleInformationListView, home, file_view, 
     view_document, view_files, PeopleInformationAllView
 )
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 
 urlpatterns = [
+    path('api/sab-members/', ScientificAdvisoryBoardMemberListView.as_view(), name='sab-members-list'),
     path('api/tags/', TagListView.as_view(), name='tags-list'),
     path('api/people/', PeopleListView.as_view(), name='people-list'),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
