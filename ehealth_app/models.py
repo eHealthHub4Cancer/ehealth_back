@@ -201,3 +201,20 @@ class FileUpload(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+
+
+class ScientificAdvisoryBoardMember(models.Model):
+    name = models.CharField(max_length=200)
+    description = models.TextField(help_text="Role, institution and affiliation shown on the website")
+    profile_url = models.URLField(max_length=500, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['sort_order', 'name', 'pk']
+        verbose_name = 'Scientific Advisory Board member'
+
+    def __str__(self):
+        return self.name

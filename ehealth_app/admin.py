@@ -5,7 +5,7 @@ from unfold.admin import ModelAdmin, StackedInline
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 from .forms import PeopleAdminForm
 from .models import (
-    Tag, People, PeopleInformation, 
+    ScientificAdvisoryBoardMember, Tag, People, PeopleInformation,
     ResearchInterest, SocialPlatform, 
     PeopleSocialLink, AreaOfExpertise,
     KeyInitiatives, KeyResearchArea,
@@ -185,3 +185,14 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
 @admin.register(Group)
 class GroupAdmin(BaseGroupAdmin, ModelAdmin):
     pass
+
+
+
+
+@admin.register(ScientificAdvisoryBoardMember)
+class ScientificAdvisoryBoardMemberAdmin(ModelAdmin):
+    list_display = ('name', 'sort_order', 'is_active', 'updated_at')
+    list_editable = ('sort_order', 'is_active')
+    search_fields = ('name', 'description')
+    list_filter = ('is_active',)
+    readonly_fields = ('created_at', 'updated_at')

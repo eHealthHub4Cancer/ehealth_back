@@ -146,3 +146,9 @@ class PeopleInformationSerializer(serializers.ModelSerializer):
     def get_role_badge(self, obj):
         """Return a list of role badges."""
         return [badge.name for badge in obj.role_badge.all()]
+
+
+class ScientificAdvisoryBoardMemberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ScientificAdvisoryBoardMember
+        fields = ['id', 'name', 'description', 'profile_url']
